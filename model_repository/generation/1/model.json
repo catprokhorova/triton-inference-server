@@ -1,0 +1,6 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "disable_log_requests": true,
+  "gpu_memory_utilization": 0.5,
+  "max_model_len": 1024
+}

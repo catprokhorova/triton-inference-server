@@ -1,0 +1,32 @@
+services:
+  triton:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: triton-vllm-bls:latest
+    container_name: triton_server
+    shm_size: 4g
+    ipc: host
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    ports:
+      - "8000:8000"   # HTTP
+      - "8001:8001"   # gRPC
+      - "8002:8002"   # Metrics
+    volumes:
+      - ./model_repository:/models
+      - huggingface-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: ["tritonserver", "--model-repository=/models"]
+
+volumes:
+  huggingface-cache:

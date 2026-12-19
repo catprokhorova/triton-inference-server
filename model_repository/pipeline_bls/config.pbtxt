@@ -1,0 +1,41 @@
+name: "pipeline_bls"
+backend: "python"
+max_batch_size: 0
+
+input [
+  {
+    name: "TEXT"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  }
+]
+
+output [
+  {
+    name: "RESPONSE"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  },
+  {
+    name: "LABEL"
+    data_type: TYPE_STRING
+    dims: [ 1 ]
+  },
+  {
+    name: "SCORE"
+    data_type: TYPE_FP32
+    dims: [ 1 ]
+  }
+]
+
+parameters: {
+  key: "model_dependencies"
+  value: { string_value: "embedding,classifier,generation" }
+}
+
+instance_group [
+  {
+    kind: KIND_AUTO
+    count: 1
+  }
+]

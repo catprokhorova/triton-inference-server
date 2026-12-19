@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "text_input": [
+        "Explain Triton Inference Server in one sentence."
+      ],
+      "sampling_parameters": [
+        "{\"temperature\": 0.2, \"max_tokens\": 32}"
+      ]
+    }
+  ]
+}
